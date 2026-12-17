@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07080a;
+  --foreground: #f4f4f5;
+  --accent: #d4af37;
+  --accent-soft: #f0d88a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, Cambria, serif;
+}
+
+html {
+  background-color: #07080a;
+  color: #f4f4f5;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #07080a;
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-spin 11s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-border-beam {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
