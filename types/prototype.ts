@@ -23,7 +23,11 @@ export interface ProspectService {
   title: string;
   badge?: string;
   summary: string;
+  intro?: string;
   bullets: string[];
+  subServices?: Array<{ title: string; description: string }>;
+  benefits?: Array<{ title: string; description: string }>;
+  faqs?: Array<{ question: string; answer: string }>;
   intakePreset: string;
 }
 
@@ -74,6 +78,10 @@ export interface ProspectPrototypeConfig {
     headline: string;
     paragraphs: string[];
     differentiatorBadge: string;
+    mission?: string;
+    vision?: string;
+    values?: Array<{ title: string; description: string }>;
+    consultationModes?: Array<{ step: string; title: string; description: string }>;
     leadership?: Array<{
       name: string;
       role: string;

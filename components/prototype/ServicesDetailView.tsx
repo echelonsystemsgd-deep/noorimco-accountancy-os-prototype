@@ -121,15 +121,21 @@ export function ServicesDetailView({
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06]">
+                <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href={`${base}/services/${service.id}`}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-soft)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    <span>View Full Details</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
                   <Link
                     href={`${base}/enquiry?service=${encodeURIComponent(
                       service.intakePreset
                     )}`}
-                    className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-soft)] hover:text-[var(--accent)] transition-colors"
+                    className="min-h-[40px] inline-flex items-center rounded-lg border border-white/[0.12] bg-[#080A0E] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-[var(--accent)]/45 hover:text-[var(--accent-soft)] transition-colors"
                   >
-                    <span>Enquire About This Service</span>
-                    <ArrowRight className="h-4 w-4" />
+                    Enquire
                   </Link>
                 </div>
               </div>

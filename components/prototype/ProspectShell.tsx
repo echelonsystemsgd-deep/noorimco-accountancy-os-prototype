@@ -22,11 +22,11 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
 
   const base = `/${prospect.slug}`;
   const navItems = [
-    { label: "Services", href: `${base}/services` },
-    { label: "Tax Estimator", href: `${base}/estimator` },
-    { label: "Client Portal", href: `${base}/portal` },
-    { label: "About", href: `${base}/about` },
-    { label: "FAQs", href: `${base}/faqs` },
+    { label: "Home", href: base, exact: true },
+    { label: "Services", href: `${base}/services`, exact: false },
+    { label: "Tax Estimator", href: `${base}/estimator`, exact: false },
+    { label: "About Us", href: `${base}/about`, exact: false },
+    { label: "Contact", href: `${base}/enquiry`, exact: false },
   ];
 
   const enquiryHref = `${base}/enquiry`;
@@ -93,7 +93,9 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
               className="hidden lg:flex items-center gap-6 text-sm"
             >
               {navItems.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive = link.exact
+                  ? pathname === link.href
+                  : pathname.startsWith(link.href);
                 return (
                   <Link
                     key={link.href}
@@ -178,21 +180,10 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                     </div>
 
                     <div className="flex-1 overflow-y-auto px-4 py-5 space-y-2">
-                      <Link
-                        href={base}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`w-full min-h-[50px] flex items-center justify-between rounded-xl border px-4 text-sm font-medium transition-colors ${
-                          pathname === base
-                            ? "border-[var(--accent)]/45 bg-[var(--accent)]/12 text-[var(--accent-soft)]"
-                            : "border-white/[0.07] bg-[#0F1218] text-zinc-100 hover:border-white/[0.16]"
-                        }`}
-                      >
-                        <span>Overview</span>
-                        <ArrowRight className="h-4 w-4 text-[var(--accent)]" />
-                      </Link>
-
                       {navItems.map((item) => {
-                        const isActive = pathname === item.href;
+                        const isActive = item.exact
+                          ? pathname === item.href
+                          : pathname.startsWith(item.href);
                         return (
                           <Link
                             key={item.href}
@@ -211,11 +202,24 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                       })}
 
                       <Link
-                        href={enquiryHref}
+                        href={`${base}/faqs`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="w-full min-h-[50px] flex items-center justify-between rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-4 text-sm font-semibold text-[var(--accent-soft)]"
+                        className={`w-full min-h-[50px] flex items-center justify-between rounded-xl border px-4 text-sm font-medium transition-colors ${
+                          pathname === `${base}/faqs`
+                            ? "border-[var(--accent)]/45 bg-[var(--accent)]/12 text-[var(--accent-soft)]"
+                            : "border-white/[0.07] bg-[#0F1218] text-zinc-100 hover:border-white/[0.16]"
+                        }`}
                       >
-                        <span>60-Second Tax Enquiry</span>
+                        <span>FAQs</span>
+                        <ArrowRight className="h-4 w-4 text-[var(--accent)]" />
+                      </Link>
+
+                      <Link
+                        href={`${base}/portal`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="w-full min-h-[50px] flex items-center justify-between rounded-xl border border-[var(--accent)]/30 bg-[var(--accent)]/[0.07] px-4 text-sm font-medium text-[var(--accent-soft)]"
+                      >
+                        <span>Client Portal Preview</span>
                         <ArrowRight className="h-4 w-4 text-[var(--accent)]" />
                       </Link>
                     </div>
@@ -280,10 +284,18 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                   ))}
                   <li>
                     <Link
-                      href={enquiryHref}
+                      href={`${base}/faqs`}
+                      className="text-zinc-300 hover:text-[var(--accent-soft)] transition-colors"
+                    >
+                      FAQs
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={`${base}/portal`}
                       className="text-[var(--accent-soft)] hover:text-[var(--accent)] font-medium"
                     >
-                      60-Second Enquiry
+                      Client Portal Preview
                     </Link>
                   </li>
                 </ul>

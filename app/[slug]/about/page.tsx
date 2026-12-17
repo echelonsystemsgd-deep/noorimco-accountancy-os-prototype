@@ -132,6 +132,80 @@ export default async function ProspectAboutPage({ params }: PageProps) {
             </div>
           </div>
 
+          {prospect.about.mission || prospect.about.vision ? (
+            <div className="border-t border-white/[0.08] pt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {prospect.about.mission ? (
+                <div className="rounded-2xl border border-white/[0.08] bg-[#080A0E] p-5 space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                    Our Mission
+                  </p>
+                  <p className="text-sm text-zinc-200 leading-relaxed">
+                    {prospect.about.mission}
+                  </p>
+                </div>
+              ) : null}
+              {prospect.about.vision ? (
+                <div className="rounded-2xl border border-white/[0.08] bg-[#080A0E] p-5 space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                    Our Vision
+                  </p>
+                  <p className="text-sm text-zinc-200 leading-relaxed">
+                    {prospect.about.vision}
+                  </p>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {prospect.about.values?.length ? (
+            <div className="border-t border-white/[0.08] pt-8 space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                Our Core Values
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                {prospect.about.values.map((val) => (
+                  <div
+                    key={val.title}
+                    className="rounded-2xl border border-white/[0.08] bg-[#080A0E] p-4 space-y-1.5"
+                  >
+                    <h2 className="text-sm font-semibold text-[var(--accent-soft)]">
+                      {val.title}
+                    </h2>
+                    <p className="text-xs text-zinc-300 leading-relaxed">
+                      {val.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {prospect.about.consultationModes?.length ? (
+            <div className="border-t border-white/[0.08] pt-8 space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                How We Work With You
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {prospect.about.consultationModes.map((mode) => (
+                  <div
+                    key={mode.step}
+                    className="rounded-2xl border border-white/[0.08] bg-[#080A0E] p-5 space-y-2"
+                  >
+                    <span className="text-xs font-semibold text-[var(--accent)] tabular-nums">
+                      {mode.step}
+                    </span>
+                    <h2 className="font-serif text-xl font-medium text-zinc-50">
+                      {mode.title}
+                    </h2>
+                    <p className="text-sm text-zinc-300 leading-relaxed">
+                      {mode.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           {prospect.about.leadership?.length ? (
             <div className="border-t border-white/[0.08] pt-8 space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
