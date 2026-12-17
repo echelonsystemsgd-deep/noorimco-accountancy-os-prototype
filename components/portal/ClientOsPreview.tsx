@@ -420,18 +420,18 @@ export function ClientOsPreview({
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
               {portal.consoleBadge}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
               A Branded Client Portal Built Around {prospect.shortName}.
             </h2>
-            <p className="mt-4 text-base text-zinc-400 leading-relaxed">
-              Click through the live console below to see how clients track
+            <p className="mt-4 text-base text-zinc-300 leading-relaxed">
+              Explore the interactive workspace below to see how clients track
               statutory deadlines, upload records securely, and stay compliant
               without chasing over email.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-[#0F1218] px-4 py-2 text-xs text-zinc-300 self-start lg:self-end">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#0F1218] px-4 py-2 text-xs text-zinc-200 self-start lg:self-end">
             <Lock className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>Interactive Client OS Concept</span>
+            <span>Client Workspace Preview</span>
           </div>
         </div>
 
@@ -555,9 +555,8 @@ export function ClientOsPreview({
                     style={{ width: `${readinessPct}%` }}
                   />
                 </div>
-                <p className="mt-2.5 text-xs text-zinc-400">
-                  Tick any sample item below to test live client document
-                  readiness tracking.
+                <p className="mt-2.5 text-xs text-zinc-300">
+                  Select documents below to preview live filing readiness.
                 </p>
               </div>
 

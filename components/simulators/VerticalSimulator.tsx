@@ -231,7 +231,7 @@ export function VerticalSimulator({
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
             Interactive UK Financial Modeller
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1]">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
             {prospect.vertical === "accountancy" &&
               "Model Your UK Tax Position Before Your Consultation."}
             {prospect.vertical === "mortgage_finance" &&
@@ -243,7 +243,7 @@ export function VerticalSimulator({
             {prospect.vertical === "probate_legal_insurance" &&
               "Estimate UK Estate Thresholds & Probate Scope."}
           </h2>
-          <p className="mt-4 text-base text-zinc-400 leading-relaxed">
+          <p className="mt-4 text-base text-zinc-300 leading-relaxed">
             Adjust the figures below to test real UK thresholds, then carry your
             scenario directly into our 60-second enquiry brief for tailored advice.
           </p>
@@ -308,7 +308,7 @@ export function VerticalSimulator({
                       <p className="text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1">
                         ITTOIA 2005 vs CTA 2010
                       </p>
-                      <h3 className="text-lg font-semibold text-zinc-100">
+                      <h3 className="text-lg font-semibold text-zinc-100 text-balance">
                         Personal Higher-Rate Landlord vs Limited Company SPV
                       </h3>
                     </div>

@@ -14,7 +14,7 @@ export const noorimcoConfig: ProspectPrototypeConfig = {
   whatsappDigits: "447777964848",
   email: "Info@noorimcoaccountancy.co.uk",
   hours: "24/7 Support (Monday to Sunday)",
-  logoPath: "/logos/noorimco.png",
+  logoPath: "/logos/noorimco-crest.png",
   monogram: "NAS",
   theme: {
     accentHex: "#D4AF37",
@@ -165,10 +165,22 @@ export const noorimcoConfig: ProspectPrototypeConfig = {
   about: {
     headline: "Built in Lewisham SE13 for Business Owners Who Expect Straight Answers.",
     paragraphs: [
-      "Noorimco Accountancy Solutions works closely with UK company directors, growing SMEs, contractors, and property landlords who want more than once-a-year form filling. From our office at Goldcrest House on Lee High Road, we combine rigorous HMRC compliance with proactive year-round tax planning.",
-      "Every client receives a clear compliance calendar, upfront fixed fees, and direct 24/7 access when decisions cannot wait for office hours. Whether you are incorporating a property SPV, catching up on VAT returns, or switching from an unresponsive firm, our onboarding process is handled cleanly from start to finish.",
+      "With over 10 years of experience, Noorimco Accountancy Solutions works closely with UK company directors, growing SMEs, contractors, and property landlords who want more than once-a-year form filling. From our office at Goldcrest House on Lee High Road, we combine rigorous HMRC compliance with proactive year-round tax planning.",
+      "Guided by integrity, accuracy, accountability, and efficiency, every client receives a clear compliance calendar, upfront fixed fees, and direct 24/7 access when decisions cannot wait for office hours. Whether you are incorporating a property SPV, catching up on VAT returns, or switching from an unresponsive firm, our onboarding process is handled cleanly from start to finish.",
     ],
-    differentiatorBadge: "Goldcrest House, Lee High Road, London SE13",
+    differentiatorBadge: "10+ Years Experience · Goldcrest House, London SE13",
+    leadership: [
+      {
+        name: "Mr. Z Ahmed",
+        role: "Finance & Payroll Manager",
+        bio: "Oversees payroll operations, bookkeeping, and monthly financial management for UK SMEs with deep expertise in HMRC regulations and RTI payroll systems.",
+      },
+      {
+        name: "Mr. T Siddiqui",
+        role: "Business & Compliance Consultant",
+        bio: "Advises clients on company registration, statutory compliance, and practical financial planning tailored to operational efficiency and long-term growth.",
+      },
+    ],
   },
   intakeConfig: {
     clientTypes: [

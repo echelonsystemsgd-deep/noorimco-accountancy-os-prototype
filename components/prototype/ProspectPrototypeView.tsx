@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
+import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -34,6 +35,14 @@ import { ClientOsPreview } from "@/components/portal/ClientOsPreview";
 import { GuidedIntakeFlow } from "@/components/intake/GuidedIntakeFlow";
 
 const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const PRIMARY_NAV_ITEMS = [
+  { label: "Services", id: "services" },
+  { label: "Tax Estimator", id: "simulator" },
+  { label: "Client Portal", id: "client-os" },
+  { label: "About", id: "about" },
+  { label: "FAQs", id: "faqs" },
+] as const;
 
 function PillarIcon({ name }: { name: PillarIconName }) {
   const cls = "h-5 w-5 text-[var(--accent)]";
@@ -77,16 +86,6 @@ export function ProspectPrototypeView({
   );
   const [simulatorSummary, setSimulatorSummary] = useState<string | null>(null);
 
-  // Body scroll lock when mobile menu drawer is open
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [mobileMenuOpen]);
-
   const filteredServices =
     activeCategory === "All"
       ? prospect.services
@@ -94,10 +93,12 @@ export function ProspectPrototypeView({
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 60);
   };
 
   const handleSelectServiceForIntake = (preset: string) => {
@@ -158,7 +159,7 @@ export function ProspectPrototypeView({
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
             <a
               href="#top"
-              className="min-h-[44px] inline-flex items-center focus-visible:outline-none"
+              className="min-h-[44px] inline-flex items-center min-w-0 focus-visible:outline-none"
             >
               <BrandMark prospect={prospect} />
             </a>
@@ -167,25 +168,19 @@ export function ProspectPrototypeView({
               aria-label="Primary navigation"
               className="hidden lg:flex items-center gap-7 text-sm text-zinc-300"
             >
-              {[
-                { label: "Services", id: "services" },
-                { label: "Estimator", id: "simulator" },
-                { label: "Client Portal", id: "client-os" },
-                { label: "About", id: "about" },
-                { label: "FAQs", id: "faqs" },
-              ].map((link) => (
+              {PRIMARY_NAV_ITEMS.map((link) => (
                 <button
                   key={link.id}
                   type="button"
                   onClick={() => scrollToSection(link.id)}
-                  className="min-h-[44px] text-sm font-medium text-zinc-300 hover:text-[var(--accent-soft)] transition-colors cursor-pointer"
+                  className="min-h-[44px] text-sm font-medium text-zinc-300 hover:text-[var(--accent-soft)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {link.label}
                 </button>
               ))}
             </nav>
 
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-3 shrink-0">
               <a
                 href={prospect.phoneHref}
                 className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-white/[0.1] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-white/[0.2] hover:bg-white/[0.03]"
@@ -203,80 +198,93 @@ export function ProspectPrototypeView({
               </button>
             </div>
 
-            <button
-              type="button"
-              aria-label="Open navigation menu"
-              aria-expanded={mobileMenuOpen}
-              onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-white/[0.1] text-zinc-200 hover:bg-white/[0.05] cursor-pointer"
+            <Dialog.Root
+              open={mobileMenuOpen}
+              onOpenChange={setMobileMenuOpen}
+              modal
             >
-              <Menu className="h-5 w-5" />
-            </button>
+              <Dialog.Trigger asChild>
+                <button
+                  type="button"
+                  aria-label="Open navigation menu"
+                  className="md:hidden min-h-[44px] min-w-[44px] shrink-0 inline-flex items-center justify-center rounded-xl border border-white/[0.12] text-zinc-200 hover:bg-white/[0.05] cursor-pointer"
+                >
+                  <Menu className="h-5 w-5" />
+                </button>
+              </Dialog.Trigger>
+
+              <Dialog.Portal>
+                <Dialog.Overlay
+                  data-lenis-prevent
+                  className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm"
+                />
+                <Dialog.Content
+                  data-lenis-prevent
+                  aria-describedby={undefined}
+                  className="fixed inset-y-0 right-0 z-[70] w-[86vw] max-w-[340px] border-l border-white/[0.1] bg-[#07080A] shadow-2xl flex flex-col focus:outline-none"
+                >
+                  <Dialog.Title className="sr-only">
+                    Mobile navigation menu
+                  </Dialog.Title>
+
+                  <div className="flex items-center justify-between gap-2 px-4 h-[72px] border-b border-white/[0.08]">
+                    <BrandMark prospect={prospect} size="sm" />
+                    <Dialog.Close asChild>
+                      <button
+                        type="button"
+                        aria-label="Close navigation menu"
+                        className="min-h-[44px] min-w-[44px] shrink-0 inline-flex items-center justify-center rounded-xl border border-white/[0.12] text-zinc-200 hover:bg-white/[0.06] cursor-pointer"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </Dialog.Close>
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto px-4 py-5 space-y-2">
+                    {PRIMARY_NAV_ITEMS.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => scrollToSection(item.id)}
+                        className="w-full min-h-[50px] flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0F1218] px-4 text-sm font-medium text-zinc-100 text-left hover:border-white/[0.16] cursor-pointer"
+                      >
+                        <span>{item.label}</span>
+                        <ArrowRight className="h-4 w-4 text-[var(--accent)]" />
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("intake")}
+                      className="w-full min-h-[50px] flex items-center justify-between rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/12 px-4 text-sm font-semibold text-[var(--accent-soft)] text-left cursor-pointer"
+                    >
+                      <span>60-Second Tax Enquiry</span>
+                      <ArrowRight className="h-4 w-4 text-[var(--accent)]" />
+                    </button>
+                  </div>
+
+                  <div className="border-t border-white/[0.08] p-4 grid grid-cols-2 gap-2.5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+                    <a
+                      href={prospect.phoneHref}
+                      className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0F1218] text-xs font-semibold text-zinc-100"
+                    >
+                      <Phone className="h-4 w-4 text-[var(--accent)]" />
+                      <span>Call Office</span>
+                    </a>
+                    <a
+                      href={quickWhatsAppHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-xs font-semibold text-[#06120A]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
           </div>
         </header>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen ? (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            className="fixed inset-0 z-50 md:hidden bg-[#07080A]/98 backdrop-blur-lg flex flex-col"
-          >
-            <div className="flex items-center justify-between px-4 h-[72px] border-b border-white/[0.08]">
-              <BrandMark prospect={prospect} size="sm" />
-              <button
-                type="button"
-                aria-label="Close navigation menu"
-                onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-white/[0.1] text-zinc-200 cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-5 py-6 space-y-2">
-              {[
-                { label: "Services", id: "services" },
-                { label: "Interactive UK Estimator", id: "simulator" },
-                { label: "Client Portal Preview", id: "client-os" },
-                { label: "Why Choose Us", id: "pillars" },
-                { label: "About Our Practice", id: "about" },
-                { label: "60-Second Enquiry", id: "intake" },
-                { label: "FAQs", id: "faqs" },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  className="w-full min-h-[52px] flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0F1218] px-4 text-base font-medium text-zinc-100 text-left cursor-pointer"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="h-4 w-4 text-[var(--accent)]" />
-                </button>
-              ))}
-            </div>
-
-            <div className="border-t border-white/[0.08] p-4 grid grid-cols-2 gap-3 pb-[calc(16px+env(safe-area-inset-bottom))]">
-              <a
-                href={prospect.phoneHref}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0F1218] text-sm font-semibold text-zinc-100"
-              >
-                <Phone className="h-4 w-4 text-[var(--accent)]" />
-                <span>Call Office</span>
-              </a>
-              <a
-                href={quickWhatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-sm font-semibold text-[#06120A]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        ) : null}
 
         <main
           id="top"
@@ -426,13 +434,13 @@ export function ProspectPrototypeView({
               </div>
 
               {/* Clean Trust Strip */}
-              <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 border-t border-white/[0.08] pt-8">
+              <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 border-t border-white/[0.08] pt-8">
                 {prospect.hero.trustStrip.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-200 leading-snug"
                   >
-                    <Check className="h-4 w-4 text-[var(--accent)] shrink-0" />
+                    <Check className="h-4 w-4 text-[var(--accent)] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -446,12 +454,12 @@ export function ProspectPrototypeView({
             className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="space-y-6 mb-10">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
                     Practice Areas
                   </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1]">
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
                     Specialist Services Built Around Clear Fixed Fees.
                   </h2>
                 </div>
@@ -471,10 +479,10 @@ export function ProspectPrototypeView({
                         type="button"
                         aria-selected={active}
                         onClick={() => setActiveCategory(category)}
-                        className={`relative min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                        className={`relative min-h-[44px] rounded-xl px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
                           active
                             ? "text-[var(--accent-soft)]"
-                            : "text-zinc-400 hover:text-zinc-200 border border-white/[0.08] bg-[#0D1015]"
+                            : "text-zinc-300 hover:text-zinc-100 border border-white/[0.09] bg-[#0D1015]"
                         }`}
                       >
                         {active ? (
@@ -518,10 +526,10 @@ export function ProspectPrototypeView({
                           ) : null}
                         </div>
 
-                        <h3 className="font-serif text-2xl font-medium text-zinc-50 leading-snug">
+                        <h3 className="font-serif text-2xl font-medium text-zinc-50 leading-snug text-balance">
                           {service.title}
                         </h3>
-                        <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+                        <p className="mt-3 text-sm text-zinc-300 leading-relaxed">
                           {service.summary}
                         </p>
 
@@ -576,7 +584,7 @@ export function ProspectPrototypeView({
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
                   Practice Standards
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1]">
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
                   Why Clients Stay With {prospect.shortName} Year After Year.
                 </h2>
               </div>
@@ -593,7 +601,7 @@ export function ProspectPrototypeView({
                     <h3 className="text-base font-semibold text-zinc-100">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">
+                    <p className="text-sm text-zinc-300 leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
@@ -608,60 +616,92 @@ export function ProspectPrototypeView({
             className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="rounded-3xl border border-white/[0.09] bg-[#0D1015] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                <div className="lg:col-span-7 space-y-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-                    About {prospect.firmName}
-                  </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-zinc-50 leading-[1.12]">
-                    {prospect.about.headline}
-                  </h2>
-                  <div className="space-y-4 text-base text-zinc-300 leading-relaxed">
-                    {prospect.about.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
+              <div className="rounded-3xl border border-white/[0.09] bg-[#0D1015] p-6 sm:p-10 lg:p-12 space-y-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                  <div className="lg:col-span-7 space-y-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+                      About {prospect.firmName}
+                    </p>
+                    <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-zinc-50 leading-[1.12] text-balance">
+                      {prospect.about.headline}
+                    </h2>
+                    <div className="space-y-4 text-base text-zinc-300 leading-relaxed">
+                      {prospect.about.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#080A0E] p-6 space-y-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-soft)]">
+                      {prospect.about.differentiatorBadge}
+                    </p>
+                    <dl className="space-y-3.5 text-sm">
+                      <div>
+                        <dt className="text-xs text-zinc-400">Office Address</dt>
+                        <dd className="mt-1 text-zinc-100 leading-relaxed">
+                          {prospect.officeAddress}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-zinc-400">
+                          Direct Telephone & WhatsApp
+                        </dt>
+                        <dd className="mt-1">
+                          <a
+                            href={prospect.phoneHref}
+                            className="text-zinc-100 hover:text-[var(--accent-soft)] tabular-nums font-medium"
+                          >
+                            {prospect.phoneDisplay}
+                          </a>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-zinc-400">Email Enquiries</dt>
+                        <dd className="mt-1">
+                          <a
+                            href={`mailto:${prospect.email}`}
+                            className="text-zinc-100 hover:text-[var(--accent-soft)] break-all font-medium"
+                          >
+                            {prospect.email}
+                          </a>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-zinc-400">Availability</dt>
+                        <dd className="mt-1 text-zinc-100">{prospect.hours}</dd>
+                      </div>
+                    </dl>
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#080A0E] p-6 space-y-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-soft)]">
-                    {prospect.about.differentiatorBadge}
-                  </p>
-                  <dl className="space-y-3.5 text-sm">
-                    <div>
-                      <dt className="text-xs text-zinc-500">Office Address</dt>
-                      <dd className="mt-1 text-zinc-200 leading-relaxed">
-                        {prospect.officeAddress}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-zinc-500">Direct Telephone & WhatsApp</dt>
-                      <dd className="mt-1">
-                        <a
-                          href={prospect.phoneHref}
-                          className="text-zinc-100 hover:text-[var(--accent-soft)] tabular-nums font-medium"
+                {prospect.about.leadership?.length ? (
+                  <div className="border-t border-white/[0.08] pt-8 space-y-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                      Senior Practice Team
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {prospect.about.leadership.map((leader) => (
+                        <div
+                          key={leader.name}
+                          className="rounded-2xl border border-white/[0.08] bg-[#080A0E] p-5 space-y-2"
                         >
-                          {prospect.phoneDisplay}
-                        </a>
-                      </dd>
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 className="font-serif text-xl font-medium text-zinc-50">
+                              {leader.name}
+                            </h3>
+                            <span className="text-xs font-medium text-[var(--accent-soft)]">
+                              {leader.role}
+                            </span>
+                          </div>
+                          <p className="text-sm text-zinc-300 leading-relaxed">
+                            {leader.bio}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                    <div>
-                      <dt className="text-xs text-zinc-500">Email Enquiries</dt>
-                      <dd className="mt-1">
-                        <a
-                          href={`mailto:${prospect.email}`}
-                          className="text-zinc-100 hover:text-[var(--accent-soft)] break-all font-medium"
-                        >
-                          {prospect.email}
-                        </a>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-zinc-500">Availability</dt>
-                      <dd className="mt-1 text-zinc-200">{prospect.hours}</dd>
-                    </div>
-                  </dl>
-                </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           </section>
@@ -683,7 +723,7 @@ export function ProspectPrototypeView({
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
                   Frequently Asked Questions
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-zinc-50 leading-[1.12]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-zinc-50 leading-[1.12] text-balance">
                   Straight Answers Before You Switch or Instruct Us.
                 </h2>
               </div>
@@ -706,7 +746,7 @@ export function ProspectPrototypeView({
                         <ChevronDown className="h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180 group-data-[state=open]:text-[var(--accent)]" />
                       </Accordion.Trigger>
                     </Accordion.Header>
-                    <Accordion.Content className="px-5 sm:px-6 pb-5 text-sm text-zinc-400 leading-relaxed">
+                    <Accordion.Content className="px-5 sm:px-6 pb-5 text-sm text-zinc-300 leading-relaxed">
                       {faq.answer}
                     </Accordion.Content>
                   </Accordion.Item>
@@ -722,27 +762,27 @@ export function ProspectPrototypeView({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/[0.07]">
               <div className="md:col-span-5 space-y-3">
                 <BrandMark prospect={prospect} size="sm" />
-                <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
+                <p className="text-sm text-zinc-300 leading-relaxed max-w-sm">
                   {prospect.tagline}
                 </p>
               </div>
 
-              <div className="md:col-span-4 space-y-2 text-sm text-zinc-400">
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <div className="md:col-span-4 space-y-2 text-sm text-zinc-300">
+                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
                   London Office
                 </p>
                 <p className="leading-relaxed">{prospect.officeAddress}</p>
-                <p>{prospect.hours}</p>
+                <p className="text-zinc-400">{prospect.hours}</p>
               </div>
 
               <div className="md:col-span-3 space-y-2 text-sm">
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
                   Direct Contact
                 </p>
                 <p>
                   <a
                     href={prospect.phoneHref}
-                    className="text-zinc-300 hover:text-[var(--accent-soft)] tabular-nums"
+                    className="text-zinc-200 hover:text-[var(--accent-soft)] tabular-nums"
                   >
                     {prospect.phoneDisplay}
                   </a>
@@ -750,7 +790,7 @@ export function ProspectPrototypeView({
                 <p>
                   <a
                     href={`mailto:${prospect.email}`}
-                    className="text-zinc-300 hover:text-[var(--accent-soft)] break-all"
+                    className="text-zinc-200 hover:text-[var(--accent-soft)] break-all"
                   >
                     {prospect.email}
                   </a>
@@ -768,11 +808,11 @@ export function ProspectPrototypeView({
               </div>
             </div>
 
-            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-500">
+            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-400">
               <p>
                 © 2026 {prospect.firmName}. All rights reserved.
               </p>
-              <p>Interactive Prototype Concept · Mercian Wealth</p>
+              <p>Prepared by Mercian Wealth</p>
             </div>
           </div>
         </footer>

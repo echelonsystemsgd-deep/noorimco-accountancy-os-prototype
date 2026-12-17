@@ -104,10 +104,10 @@ export function GuidedIntakeFlow({
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
             60-Second Guided Enquiry
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1]">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
             Get Clear Next Steps & Fee Guidance in Under a Minute.
           </h2>
-          <p className="mt-4 text-base text-zinc-400 leading-relaxed">
+          <p className="mt-4 text-base text-zinc-300 leading-relaxed">
             Tell {prospect.shortName} what you need. We generate a structured
             enquiry brief with indicative fee guidance and one-tap WhatsApp or
             direct call handoff.
@@ -127,36 +127,44 @@ export function GuidedIntakeFlow({
           {!submitted ? (
             <>
               {/* Step Indicator */}
-              <div className="grid grid-cols-3 gap-2 mb-8">
-                {[
-                  { num: 1, label: "Your Profile" },
-                  { num: 2, label: "Services & Scale" },
-                  { num: 3, label: "Contact Details" },
-                ].map((item) => {
-                  const isCurrent = step === item.num;
-                  const isDone = step > item.num;
-                  return (
-                    <button
-                      key={item.num}
-                      type="button"
-                      onClick={() => setStep(item.num as 1 | 2 | 3)}
-                      className={`min-h-[44px] flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                        isCurrent
-                          ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent-soft)]"
-                          : isDone
-                          ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/[0.07] bg-[#080A0E] text-zinc-400"
-                      }`}
-                    >
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-[11px]">
-                        {isDone ? <Check className="h-3 w-3" /> : item.num}
-                      </span>
-                      <span className="hidden xs:inline sm:inline">
-                        {item.label}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="mb-8 space-y-2.5">
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { num: 1, label: "Your Profile" },
+                    { num: 2, label: "Services & Scale" },
+                    { num: 3, label: "Contact Details" },
+                  ].map((item) => {
+                    const isCurrent = step === item.num;
+                    const isDone = step > item.num;
+                    return (
+                      <button
+                        key={item.num}
+                        type="button"
+                        onClick={() => setStep(item.num as 1 | 2 | 3)}
+                        className={`min-h-[44px] flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                          isCurrent
+                            ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent-soft)]"
+                            : isDone
+                            ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-300"
+                            : "border-white/[0.07] bg-[#080A0E] text-zinc-400"
+                        }`}
+                      >
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-[11px] shrink-0">
+                          {isDone ? <Check className="h-3 w-3" /> : item.num}
+                        </span>
+                        <span className="hidden sm:inline">{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="sm:hidden text-xs font-medium text-[var(--accent-soft)] text-center">
+                  Step {step} of 3:{" "}
+                  {step === 1
+                    ? "Your Profile"
+                    : step === 2
+                    ? "Services & Scale"
+                    : "Contact Details"}
+                </p>
               </div>
 
               {step === 1 ? (

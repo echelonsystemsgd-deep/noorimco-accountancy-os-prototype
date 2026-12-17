@@ -74,6 +74,11 @@ export interface ProspectPrototypeConfig {
     headline: string;
     paragraphs: string[];
     differentiatorBadge: string;
+    leadership?: Array<{
+      name: string;
+      role: string;
+      bio: string;
+    }>;
   };
   intakeConfig: {
     clientTypes: string[];
