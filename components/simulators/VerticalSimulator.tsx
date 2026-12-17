@@ -224,7 +224,7 @@ export function VerticalSimulator({
   return (
     <section
       id="simulator"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
+      className="py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-8 sm:mb-10">

@@ -97,7 +97,7 @@ export function GuidedIntakeFlow({
   return (
     <section
       id="intake"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
+      className="py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8">

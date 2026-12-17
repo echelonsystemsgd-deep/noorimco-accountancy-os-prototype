@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ALL_PROSPECT_SLUGS, getProspectBySlug } from "@/config/prospects";
 import type { ProspectPrototypeConfig, WealthVertical } from "@/types/prototype";
-import { ProspectPrototypeView } from "@/components/prototype/ProspectPrototypeView";
+import { ProspectLandingSummary } from "@/components/prototype/ProspectLandingSummary";
 
 export function generateStaticParams() {
   return ALL_PROSPECT_SLUGS.map((slug) => ({ slug }));
@@ -107,7 +107,7 @@ export default async function ProspectPrototypePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ProspectPrototypeView prospect={prospect} />
+      <ProspectLandingSummary prospect={prospect} />
     </>
   );
 }
