@@ -16,10 +16,45 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+function resolveSiteUrl(): URL {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) {
+    return new URL(explicit.startsWith("http") ? explicit : `https://${explicit}`);
+  }
+  const prodHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (prodHost) {
+    return new URL(`https://${prodHost}`);
+  }
+  return new URL("https://preview.mercianwealth.com");
+}
+
 export const metadata: Metadata = {
-  title: "Mercian Wealth Prototype Engine",
+  metadataBase: resolveSiteUrl(),
+  title: {
+    default: "Mercian Wealth | Private Client Architecture",
+    template: "%s",
+  },
   description:
-    "Universal multi-vertical UK Wealth website and interactive Client OS prototype engine.",
+    "Bespoke UK private client web architecture, interactive financial modellers, and branded client workspaces by Mercian Wealth.",
+  applicationName: "Mercian Wealth",
+  openGraph: {
+    title: "Mercian Wealth | Private Client Architecture",
+    description:
+      "Bespoke UK private client web architecture, interactive financial modellers, and branded client workspaces.",
+    siteName: "Mercian Wealth",
+    locale: "en_GB",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mercian Wealth | Private Client Architecture",
+    description:
+      "Bespoke UK private client web architecture, interactive financial modellers, and branded client workspaces.",
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export const viewport: Viewport = {
