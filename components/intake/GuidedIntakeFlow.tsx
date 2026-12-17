@@ -97,10 +97,10 @@ export function GuidedIntakeFlow({
   return (
     <section
       id="intake"
-      className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
             60-Second Guided Enquiry
           </p>

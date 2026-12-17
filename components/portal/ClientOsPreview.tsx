@@ -412,12 +412,12 @@ export function ClientOsPreview({
   return (
     <section
       id="client-os"
-      className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2.5">
               {portal.consoleBadge}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
@@ -441,15 +441,26 @@ export function ClientOsPreview({
           {/* Console Header Bar */}
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5 mb-6">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/10 flex items-center justify-center text-xs font-semibold text-[var(--accent-soft)]">
-                {prospect.monogram}
-              </div>
+              {prospect.logoPath ? (
+                <div className="h-9 w-9 shrink-0 rounded-xl border border-white/[0.1] bg-[#07080A] p-1 flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={prospect.logoPath}
+                    alt={`${prospect.firmName} crest`}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="h-9 w-9 shrink-0 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/10 flex items-center justify-center text-xs font-semibold text-[var(--accent-soft)]">
+                  {prospect.monogram}
+                </div>
+              )}
               <div>
                 <p className="text-sm font-semibold text-zinc-100">
                   {prospect.firmName} · Client Workspace
                 </p>
                 <p className="text-xs text-zinc-400">
-                  Sample Client View · {prospect.locationShort}
+                  Client Portal Preview · {prospect.locationShort}
                 </p>
               </div>
             </div>

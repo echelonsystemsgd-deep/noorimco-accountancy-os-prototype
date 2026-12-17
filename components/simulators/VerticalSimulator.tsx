@@ -224,10 +224,10 @@ export function VerticalSimulator({
   return (
     <section
       id="simulator"
-      className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10 sm:mb-12">
+        <div className="max-w-2xl mb-8 sm:mb-10">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
             Interactive UK Financial Modeller
           </p>

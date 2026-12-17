@@ -34,8 +34,6 @@ import { VerticalSimulator } from "@/components/simulators/VerticalSimulator";
 import { ClientOsPreview } from "@/components/portal/ClientOsPreview";
 import { GuidedIntakeFlow } from "@/components/intake/GuidedIntakeFlow";
 
-const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 const PRIMARY_NAV_ITEMS = [
   { label: "Services", id: "services" },
   { label: "Tax Estimator", id: "simulator" },
@@ -133,14 +131,23 @@ export function ProspectPrototypeView({
       >
         {/* Subtle Dismissible Concept Bar */}
         {bannerVisible ? (
-          <div className="border-b border-white/[0.08] bg-[#0D1016] px-4 py-2 text-xs text-zinc-300">
+          <div className="border-b border-white/[0.08] bg-[#0D1016] px-4 py-1.5 text-xs text-zinc-300">
             <div className="mx-auto max-w-6xl flex items-center justify-between gap-3">
-              <p className="leading-snug">
-                Private Prototype Concept Prepared for{" "}
-                <span className="font-semibold text-[var(--accent-soft)]">
-                  {prospect.firmName}
-                </span>{" "}
-                · Built by Mercian Wealth
+              <p className="leading-snug truncate">
+                <span className="hidden sm:inline">
+                  Private Prototype Concept Prepared for{" "}
+                  <span className="font-semibold text-[var(--accent-soft)]">
+                    {prospect.firmName}
+                  </span>{" "}
+                  · Built by Mercian Wealth
+                </span>
+                <span className="sm:hidden">
+                  Prototype for{" "}
+                  <span className="font-semibold text-[var(--accent-soft)]">
+                    {prospect.shortName}
+                  </span>{" "}
+                  · Mercian Wealth
+                </span>
               </p>
               <button
                 type="button"
@@ -155,8 +162,8 @@ export function ProspectPrototypeView({
         ) : null}
 
         {/* Sticky High-Contrast Header */}
-        <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#07080A]/90 backdrop-blur-md">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#07080A]/92 backdrop-blur-md">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
             <a
               href="#top"
               className="min-h-[44px] inline-flex items-center min-w-0 focus-visible:outline-none"
@@ -227,8 +234,8 @@ export function ProspectPrototypeView({
                     Mobile navigation menu
                   </Dialog.Title>
 
-                  <div className="flex items-center justify-between gap-2 px-4 h-[72px] border-b border-white/[0.08]">
-                    <BrandMark prospect={prospect} size="sm" />
+                  <div className="flex items-center justify-between gap-2 px-4 h-16 border-b border-white/[0.08]">
+                    <BrandMark prospect={prospect} size="sm" compact />
                     <Dialog.Close asChild>
                       <button
                         type="button"
@@ -290,11 +297,11 @@ export function ProspectPrototypeView({
           id="top"
           className="pb-[calc(96px+env(safe-area-inset-bottom))] md:pb-0"
         >
-          {/* Editorial Hero */}
-          <section className="relative pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+          {/* Editorial Hero (100% immediate visibility on first paint) */}
+          <section className="relative pt-8 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-35"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-35"
               style={{
                 background:
                   "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 72%)",
@@ -302,57 +309,25 @@ export function ProspectPrototypeView({
             />
 
             <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div className="lg:col-span-8">
-                  <motion.p
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-                    className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)] mb-4"
-                  >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-7 xl:col-span-8">
+                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3.5">
                     {prospect.hero.eyebrow}
-                  </motion.p>
+                  </p>
 
-                  <motion.h1
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.65,
-                      delay: 0.06,
-                      ease: EDITORIAL_EASE,
-                    }}
-                    className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.015em] text-zinc-50 leading-[1.06]"
-                  >
+                  <h1 className="font-serif text-[34px] sm:text-5xl lg:text-[56px] font-medium tracking-[-0.015em] text-zinc-50 leading-[1.06] text-balance">
                     {prospect.hero.headline}
-                  </motion.h1>
+                  </h1>
 
-                  <motion.p
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.6,
-                      delay: 0.14,
-                      ease: EDITORIAL_EASE,
-                    }}
-                    className="mt-6 max-w-2xl text-base sm:text-lg text-zinc-300 leading-relaxed"
-                  >
+                  <p className="mt-4 sm:mt-5 max-w-2xl text-[15px] sm:text-lg text-zinc-300 leading-relaxed">
                     {prospect.hero.subheadline}
-                  </motion.p>
+                  </p>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.55,
-                      delay: 0.22,
-                      ease: EDITORIAL_EASE,
-                    }}
-                    className="mt-8 flex flex-col sm:flex-row gap-3.5"
-                  >
+                  <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row gap-3">
                     <button
                       type="button"
                       onClick={() => scrollToSection("intake")}
-                      className="min-h-[50px] inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-[#07080A] transition-opacity hover:opacity-90 cursor-pointer"
+                      className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[#07080A] transition-opacity hover:opacity-90 cursor-pointer"
                     >
                       <span>{prospect.hero.primaryCta}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -361,49 +336,40 @@ export function ProspectPrototypeView({
                     <button
                       type="button"
                       onClick={() => scrollToSection("simulator")}
-                      className="min-h-[50px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-[#0E1117] px-6 py-3.5 text-sm font-semibold text-zinc-100 hover:border-white/[0.25] hover:bg-white/[0.04] cursor-pointer"
+                      className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.15] bg-[#0E1117] px-6 py-3 text-sm font-semibold text-zinc-100 hover:border-white/[0.28] hover:bg-white/[0.04] cursor-pointer"
                     >
                       <span>{prospect.hero.secondaryCta}</span>
                     </button>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Direct Practice Contact Card */}
-                <motion.aside
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: 0.18,
-                    ease: EDITORIAL_EASE,
-                  }}
-                  className="lg:col-span-4 rounded-3xl border border-white/[0.09] bg-[#0E1117] p-6 space-y-5 shadow-2xl"
-                >
-                  <div className="border-b border-white/[0.07] pb-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                <aside className="lg:col-span-5 xl:col-span-4 rounded-3xl border border-white/[0.1] bg-[#0E1117] p-5 sm:p-6 space-y-4 shadow-2xl">
+                  <div className="border-b border-white/[0.08] pb-3.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
                       Direct Practice Desk
                     </p>
-                    <p className="mt-1.5 text-base font-semibold text-zinc-100">
+                    <p className="mt-1 text-base font-semibold text-zinc-50">
                       {prospect.firmName}
                     </p>
                   </div>
 
-                  <div className="space-y-3.5 text-sm">
+                  <div className="space-y-3 text-sm">
                     <div className="flex items-start gap-3">
                       <MapPin className="h-4 w-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                      <span className="text-zinc-300 leading-snug">
+                      <span className="text-zinc-200 leading-snug">
                         {prospect.officeAddress}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Clock className="h-4 w-4 text-[var(--accent)] shrink-0" />
-                      <span className="text-zinc-300">{prospect.hours}</span>
+                      <span className="text-zinc-200">{prospect.hours}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Mail className="h-4 w-4 text-[var(--accent)] shrink-0" />
                       <a
                         href={`mailto:${prospect.email}`}
-                        className="text-zinc-200 hover:text-[var(--accent-soft)] break-all"
+                        className="text-zinc-100 hover:text-[var(--accent-soft)] break-all"
                       >
                         {prospect.email}
                       </a>
@@ -413,7 +379,7 @@ export function ProspectPrototypeView({
                   <div className="grid grid-cols-1 gap-2.5 pt-1">
                     <a
                       href={prospect.phoneHref}
-                      className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#080A0E] px-4 py-2.5 text-sm font-semibold text-zinc-100 hover:border-white/[0.24]"
+                      className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-[#080A0E] px-4 py-2.5 text-sm font-semibold text-zinc-100 hover:border-white/[0.26]"
                     >
                       <Phone className="h-4 w-4 text-[var(--accent)]" />
                       <span className="tabular-nums">
@@ -424,17 +390,17 @@ export function ProspectPrototypeView({
                       href={quickWhatsAppHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/15"
+                      className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/12 px-4 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/18"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Message on WhatsApp</span>
                     </a>
                   </div>
-                </motion.aside>
+                </aside>
               </div>
 
               {/* Clean Trust Strip */}
-              <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 border-t border-white/[0.08] pt-8">
+              <div className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 border-t border-white/[0.08] pt-6">
                 {prospect.hero.trustStrip.map((item) => (
                   <div
                     key={item}
@@ -448,15 +414,15 @@ export function ProspectPrototypeView({
             </div>
           </section>
 
-          {/* Services Asymmetric Bento Grid */}
+          {/* Services Balanced Editorial Grid */}
           <section
             id="services"
-            className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
+            className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="space-y-6 mb-10">
+              <div className="space-y-5 mb-8 sm:mb-10">
                 <div className="max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2.5">
                     Practice Areas
                   </p>
                   <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
@@ -503,16 +469,13 @@ export function ProspectPrototypeView({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredServices.map((service, index) => (
-                  <SpotlightCard
-                    key={service.id}
-                    className={
-                      index === 0 && filteredServices.length >= 4
-                        ? "lg:col-span-2"
-                        : ""
-                    }
-                  >
+              <div
+                className={`grid grid-cols-1 md:grid-cols-2 ${
+                  filteredServices.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+                } gap-5`}
+              >
+                {filteredServices.map((service) => (
+                  <SpotlightCard key={service.id}>
                     <div className="p-6 sm:p-7 h-full flex flex-col justify-between gap-6">
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
@@ -577,11 +540,11 @@ export function ProspectPrototypeView({
           {/* Trust Pillars */}
           <section
             id="pillars"
-            className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
+            className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl mb-10 sm:mb-12">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
+              <div className="max-w-2xl mb-8 sm:mb-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2.5">
                   Practice Standards
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-50 leading-[1.1] text-balance">
@@ -613,7 +576,7 @@ export function ProspectPrototypeView({
           {/* About Practice Section */}
           <section
             id="about"
-            className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
+            className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <div className="rounded-3xl border border-white/[0.09] bg-[#0D1015] p-6 sm:p-10 lg:p-12 space-y-10">
@@ -716,10 +679,10 @@ export function ProspectPrototypeView({
           {/* Accessible FAQ Accordion */}
           <section
             id="faqs"
-            className="scroll-mt-24 py-16 sm:py-24 border-t border-white/[0.06]"
+            className="scroll-mt-20 py-12 sm:py-16 lg:py-20 border-t border-white/[0.06]"
           >
             <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl mb-10">
+              <div className="max-w-2xl mb-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
                   Frequently Asked Questions
                 </p>
