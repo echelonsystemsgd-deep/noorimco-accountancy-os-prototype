@@ -24,6 +24,38 @@ export function ServicesDetailView({
 
   const base = `/${prospect.slug}`;
 
+  const activeCategoryLower = activeCategory.toLowerCase();
+  const activeVisual =
+    activeCategoryLower.includes("property") ||
+    activeCategoryLower.includes("cgt") ||
+    activeCategoryLower.includes("mortgage") ||
+    activeCategoryLower.includes("buy-to-let")
+      ? {
+          src: "/images/london-property-cgt.jpg",
+          alt: "London residential property portfolio architecture at dusk",
+          caption: "Property, SPV & Capital Gains Structuring",
+        }
+      : activeCategoryLower.includes("personal") ||
+          activeCategoryLower.includes("self") ||
+          activeCategoryLower.includes("retirement")
+        ? {
+            src: "/images/london-boardroom.jpg",
+            alt: "London private client consultation boardroom",
+            caption: "Personal Tax & Private Client Advisory",
+          }
+        : activeCategoryLower.includes("limited") ||
+            activeCategoryLower.includes("corporate")
+          ? {
+              src: "/images/london-advisory-hero.jpg",
+              alt: "London financial district skyline at dusk",
+              caption: "Limited Companies, CT600 & MTD VAT",
+            }
+          : {
+              src: "/images/uk-tax-strategy.jpg",
+              alt: "UK tax strategy and corporate advisory workspace",
+              caption: `${prospect.verticalLabel} · Fixed-Fee Scope`,
+            };
+
   return (
     <section className="py-10 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
@@ -45,17 +77,17 @@ export function ServicesDetailView({
 
             <div className="lg:col-span-5 relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0D1016] aspect-[16/10]">
               <Image
-                src="/images/uk-tax-strategy.jpg"
-                alt="UK tax strategy and corporate advisory workspace"
+                src={activeVisual.src}
+                alt={activeVisual.alt}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
+                className="object-cover transition-opacity duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/85 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                  Fixed-Fee UK Compliance &amp; Advisory
+                  {activeVisual.caption}
                 </p>
               </div>
             </div>

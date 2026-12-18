@@ -245,33 +245,91 @@ export function ProspectLandingSummary({
             </p>
           </div>
 
-          {/* Curated Editorial Photography Strip */}
+          {/* Curated Editorial Photography Strip (aligned per vertical & practice copy) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            {[
-              {
-                src: "/images/uk-tax-strategy.jpg",
-                alt: "UK corporate tax strategy and financial planning desk",
-                eyebrow: "Corporate & Tax Strategy",
-                caption: "CT600, MTD VAT & proactive HMRC compliance",
-                href: `${base}/services`,
-              },
-              {
-                src: "/images/london-property-cgt.jpg",
-                alt: "South East London Georgian and contemporary residential townhouses at dusk",
-                eyebrow: "Property & SPV Advisory",
-                caption: "Buy-to-Let structuring, Section 24 & Capital Gains Tax",
-                href: `${base}/estimator`,
-              },
-              {
-                src: "/images/london-boardroom.jpg",
-                alt: "Modern London private client accountancy boardroom overlooking city skyline",
-                eyebrow: `${prospect.locationShort} Practice`,
-                caption: "Direct partner consultations in person, by phone, or video",
-                href: `${base}/about`,
-              },
-            ].map((card) => (
+            {(prospect.vertical === "mortgage_finance"
+              ? [
+                  {
+                    src: "/images/london-property-cgt.jpg",
+                    alt: "London residential and buy-to-let properties at dusk",
+                    eyebrow: "Residential & BTL Mortgages",
+                    caption:
+                      "Whole-of-market rates for home movers, SPVs & landlords",
+                    href: `${base}/services`,
+                  },
+                  {
+                    src: "/images/uk-tax-strategy.jpg",
+                    alt: "UK borrowing capacity and repayment modelling workspace",
+                    eyebrow: "Borrowing & Repayment Modeller",
+                    caption:
+                      "Compare lender multiples and monthly repayments live",
+                    href: `${base}/estimator`,
+                  },
+                  {
+                    src: "/images/london-boardroom.jpg",
+                    alt: "Private London mortgage advisory consultation room",
+                    eyebrow: `${prospect.locationShort} Advisers`,
+                    caption:
+                      "Direct broker consultations in person, by phone, or video",
+                    href: `${base}/about`,
+                  },
+                ]
+              : prospect.vertical === "wealth_ifa"
+                ? [
+                    {
+                      src: "/images/uk-tax-strategy.jpg",
+                      alt: "Private client wealth and retirement planning workspace",
+                      eyebrow: "Independent Wealth Planning",
+                      caption:
+                        "Pensions, ISA wrappers, portfolio management & IHT",
+                      href: `${base}/services`,
+                    },
+                    {
+                      src: "/images/london-advisory-hero.jpg",
+                      alt: "London financial district skyline at dusk",
+                      eyebrow: "Allowance & Tax Modeller",
+                      caption:
+                        "Model UK pension carry-forward and ISA efficiency live",
+                      href: `${base}/estimator`,
+                    },
+                    {
+                      src: "/images/london-boardroom.jpg",
+                      alt: "London private client wealth advisory boardroom",
+                      eyebrow: `${prospect.locationShort} Practice`,
+                      caption:
+                        "Whole-of-market independent advice with transparent fees",
+                      href: `${base}/about`,
+                    },
+                  ]
+                : [
+                    {
+                      src: "/images/uk-tax-strategy.jpg",
+                      alt: "UK accounting, VAT, and corporate tax planning desk",
+                      eyebrow: "Services & Fixed Fees",
+                      caption:
+                        "VAT, Tax Planning, Limited Companies, Payroll & Self Assessment",
+                      href: `${base}/services`,
+                    },
+                    {
+                      src: "/images/london-property-cgt.jpg",
+                      alt: "South East London residential townhouses for UK landlords and SPVs",
+                      eyebrow: "Property & UK Tax Estimator",
+                      caption:
+                        "Compare Section 24 SPV relief & Limited Company CT600 live",
+                      href: `${base}/estimator`,
+                    },
+                    {
+                      src: "/images/london-boardroom.jpg",
+                      alt: "Modern London private client accountancy consultation boardroom",
+                      eyebrow: `${prospect.locationShort} Advisory Office`,
+                      caption:
+                        "In-person, telephone & video consultations with 24/7 support",
+                      href: `${base}/about`,
+                    },
+                  ]
+            ).map((card) => (
               <Link
-                key={card.src}
+                key={card.href}
                 href={card.href}
                 className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0D1016] aspect-[16/10] block"
               >
@@ -282,7 +340,7 @@ export function ProspectLandingSummary({
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/50 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
                     {card.eyebrow}

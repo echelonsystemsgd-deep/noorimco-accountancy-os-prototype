@@ -18,6 +18,12 @@ function getServiceEditorialImage(serviceId: string, category: string): {
       alt: "South East London residential property portfolio architecture at dusk",
     };
   }
+  if (key.includes("limited-companies") || key.includes("corporate")) {
+    return {
+      src: "/images/london-advisory-hero.jpg",
+      alt: "London financial district skyline for UK limited companies and corporate accounts",
+    };
+  }
   if (key.includes("payroll") || key.includes("self-assessment") || key.includes("personal")) {
     return {
       src: "/images/london-boardroom.jpg",
