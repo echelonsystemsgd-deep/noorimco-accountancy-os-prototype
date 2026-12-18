@@ -1,9 +1,27 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
+let activeLenis: Lenis | null = null;
+
+export function scrollToPageTop(instant = false) {
+  if (typeof window === "undefined") return;
+  if (activeLenis) {
+    activeLenis.scrollTo(0, { immediate: instant });
+  } else {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: instant ? "instant" : "smooth",
+    });
+  }
+}
+
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -19,6 +37,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    activeLenis = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -30,9 +49,18 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (activeLenis === lenis) {
+        activeLenis = null;
+      }
       lenis.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash) return;
+    scrollToPageTop(true);
+  }, [pathname]);
 
   return <>{children}</>;
 }

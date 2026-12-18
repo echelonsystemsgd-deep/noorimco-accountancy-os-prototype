@@ -4,10 +4,20 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, Menu, MessageCircle, Phone, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Menu,
+  MessageCircle,
+  Phone,
+  X,
+} from "lucide-react";
 import type { ProspectPrototypeConfig } from "@/types/prototype";
 import { buildWhatsAppHref } from "@/lib/utils";
-import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
+import {
+  SmoothScrollProvider,
+  scrollToPageTop,
+} from "@/components/ui/SmoothScrollProvider";
 import { BrandMark } from "@/components/prototype/BrandMark";
 
 interface ProspectShellProps {
@@ -28,6 +38,13 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
     { label: "About Us", href: `${base}/about`, exact: false },
     { label: "Contact", href: `${base}/enquiry`, exact: false },
   ];
+
+  const handleLogoClick = () => {
+    setMobileMenuOpen(false);
+    if (pathname === base) {
+      scrollToPageTop(false);
+    }
+  };
 
   const enquiryHref = `${base}/enquiry`;
   const quickWhatsAppHref = buildWhatsAppHref(
@@ -83,6 +100,8 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
             <Link
               href={base}
+              onClick={handleLogoClick}
+              aria-label={`Back to ${prospect.firmName} home page`}
               className="min-h-[44px] inline-flex items-center min-w-0 focus-visible:outline-none"
             >
               <BrandMark prospect={prospect} />
@@ -100,6 +119,9 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={
+                      link.href === base ? handleLogoClick : undefined
+                    }
                     aria-current={isActive ? "page" : undefined}
                     className={`min-h-[44px] inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap ${
                       isActive
@@ -163,7 +185,8 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                     <div className="flex items-center justify-between gap-2 px-4 h-16 border-b border-white/[0.08]">
                       <Link
                         href={base}
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={handleLogoClick}
+                        aria-label={`Back to ${prospect.firmName} home page`}
                         className="min-h-[44px] inline-flex items-center"
                       >
                         <BrandMark prospect={prospect} size="sm" compact />
@@ -188,7 +211,11 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                           <Link
                             key={item.href}
                             href={item.href}
-                            onClick={() => setMobileMenuOpen(false)}
+                            onClick={
+                              item.href === base
+                                ? handleLogoClick
+                                : () => setMobileMenuOpen(false)
+                            }
                             className={`w-full min-h-[50px] flex items-center justify-between rounded-xl border px-4 text-sm font-medium transition-colors ${
                               isActive
                                 ? "border-[var(--accent)]/45 bg-[var(--accent)]/12 text-[var(--accent-soft)]"
@@ -257,9 +284,14 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
         {/* Clean Footer */}
         <footer className="border-t border-white/[0.08] bg-[#050608] py-12 pb-[calc(104px+env(safe-area-inset-bottom))] md:pb-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/[0.07]">
-              <div className="md:col-span-4 space-y-3">
-                <Link href={base} className="inline-flex">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_1fr_1.15fr] gap-x-8 gap-y-8 pb-8 border-b border-white/[0.07]">
+              <div className="space-y-3 min-w-0">
+                <Link
+                  href={base}
+                  onClick={handleLogoClick}
+                  aria-label={`Back to ${prospect.firmName} home page`}
+                  className="inline-flex min-h-[44px] items-center"
+                >
                   <BrandMark prospect={prospect} size="sm" />
                 </Link>
                 <p className="text-sm text-zinc-300 leading-relaxed max-w-sm">
@@ -267,7 +299,7 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                 </p>
               </div>
 
-              <div className="md:col-span-2 space-y-2 text-sm">
+              <div className="space-y-2.5 text-sm min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
                   Navigation
                 </p>
@@ -276,6 +308,9 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
+                        onClick={
+                          item.href === base ? handleLogoClick : undefined
+                        }
                         className="text-zinc-300 hover:text-[var(--accent-soft)] transition-colors"
                       >
                         {item.label}
@@ -301,7 +336,7 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                 </ul>
               </div>
 
-              <div className="md:col-span-3 space-y-2 text-sm text-zinc-300">
+              <div className="space-y-2.5 text-sm text-zinc-300 min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
                   London Office
                 </p>
@@ -309,7 +344,7 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                 <p className="text-zinc-400">{prospect.hours}</p>
               </div>
 
-              <div className="md:col-span-3 space-y-2 text-sm">
+              <div className="space-y-2.5 text-sm min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
                   Direct Contact
                 </p>
@@ -321,10 +356,10 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                     {prospect.phoneDisplay}
                   </a>
                 </p>
-                <p>
+                <p className="min-w-0">
                   <a
                     href={`mailto:${prospect.email}`}
-                    className="text-zinc-200 hover:text-[var(--accent-soft)] whitespace-nowrap"
+                    className="text-zinc-200 hover:text-[var(--accent-soft)] break-words"
                   >
                     {prospect.email}
                   </a>
@@ -334,7 +369,7 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
                     href={quickWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-400 hover:text-emerald-300"
+                    className="text-emerald-400 hover:text-emerald-300 font-medium"
                   >
                     WhatsApp Desk
                   </a>
@@ -342,9 +377,17 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
               </div>
             </div>
 
-            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-400">
+            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-400">
               <p>© 2026 {prospect.firmName}. All rights reserved.</p>
-              <p>Prepared by Mercian Wealth</p>
+              <a
+                href="https://mercianwealth.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-4 py-2 text-xs font-medium text-[var(--accent-soft)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/15 transition-colors shrink-0"
+              >
+                <span>Prepared by Mercian Wealth</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent)]" />
+              </a>
             </div>
           </div>
         </footer>
