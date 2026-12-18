@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -96,7 +97,22 @@ export default async function ProspectAboutPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#080A0E] p-6 space-y-4">
+            <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#080A0E] p-5 sm:p-6 space-y-5">
+              <div className="relative overflow-hidden rounded-xl border border-white/[0.08] aspect-[16/10]">
+                <Image
+                  src="/images/london-boardroom.jpg"
+                  alt={`${prospect.firmName} London consultation boardroom`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/80 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-soft)]">
+                  {prospect.locationShort} Advisory Office
+                </span>
+              </div>
+
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-soft)]">
                 {prospect.about.differentiatorBadge}
               </p>

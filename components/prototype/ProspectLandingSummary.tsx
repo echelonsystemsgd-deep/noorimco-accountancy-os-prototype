@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -63,15 +64,15 @@ export function ProspectLandingSummary({
       Icon: Calculator,
     },
     {
-      eyebrow: "Optional Upgrade",
-      title: "Branded Client Portal Preview",
-      description: `Optional add-on showing how ${prospect.shortName} clients can track HMRC deadlines, upload records securely, and stay compliant in one workspace.`,
+      eyebrow: "Standalone SaaS Preview",
+      title: "Practice & Client OS Dashboard",
+      description: `Step into the full dual-view ${prospect.shortName} workspace featuring both the Partner Command Centre and the Client Portal.`,
       highlights: [
-        "Automated HMRC deadline radar & chasing",
-        "Interactive document vault with readiness score",
-        "Statutory compliance & Director's Loan guard",
+        "Practice Admin: compliance matrix & 1-click WhatsApp chasing",
+        "Client View: digital HMRC e-signature & encrypted document vault",
+        "Website lead pipeline & Section 455 DLA guard",
       ],
-      ctaLabel: "Preview Optional Client Portal",
+      ctaLabel: "Launch Practice & Client OS",
       href: `${base}/portal`,
       Icon: Lock,
     },
@@ -103,15 +104,28 @@ export function ProspectLandingSummary({
   return (
     <>
       {/* Hero Summary (100% immediate first-paint opacity) */}
-      <section className="relative pt-8 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+      <section className="relative overflow-hidden pt-8 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-35"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 72%)",
-          }}
-        />
+          className="pointer-events-none absolute inset-0"
+        >
+          <Image
+            src="/images/london-advisory-hero.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#07080A]/75 via-[#07080A]/82 to-[#07080A]" />
+          <div
+            className="absolute inset-x-0 top-0 h-[420px] opacity-40"
+            style={{
+              background:
+                "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 72%)",
+            }}
+          />
+        </div>
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -227,8 +241,58 @@ export function ProspectLandingSummary({
             </h2>
             <p className="mt-3.5 text-base text-zinc-300 leading-relaxed">
               Select any area below to explore full service specifications, run
-              live UK tax calculations, or preview the branded client workspace.
+              live UK tax calculations, or step inside the Practice &amp; Client OS.
             </p>
+          </div>
+
+          {/* Curated Editorial Photography Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            {[
+              {
+                src: "/images/uk-tax-strategy.jpg",
+                alt: "UK corporate tax strategy and financial planning desk",
+                eyebrow: "Corporate & Tax Strategy",
+                caption: "CT600, MTD VAT & proactive HMRC compliance",
+                href: `${base}/services`,
+              },
+              {
+                src: "/images/london-property-cgt.jpg",
+                alt: "South East London Georgian and contemporary residential townhouses at dusk",
+                eyebrow: "Property & SPV Advisory",
+                caption: "Buy-to-Let structuring, Section 24 & Capital Gains Tax",
+                href: `${base}/estimator`,
+              },
+              {
+                src: "/images/london-boardroom.jpg",
+                alt: "Modern London private client accountancy boardroom overlooking city skyline",
+                eyebrow: `${prospect.locationShort} Practice`,
+                caption: "Direct partner consultations in person, by phone, or video",
+                href: `${base}/about`,
+              },
+            ].map((card) => (
+              <Link
+                key={card.src}
+                href={card.href}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0D1016] aspect-[16/10] block"
+              >
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/45 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                    {card.eyebrow}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-zinc-100 leading-snug">
+                    {card.caption}
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

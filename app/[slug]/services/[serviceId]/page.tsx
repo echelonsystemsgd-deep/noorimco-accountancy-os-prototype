@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,6 +6,29 @@ import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from "lucide-react
 import { ALL_PROSPECTS, getProspectBySlug } from "@/config/prospects";
 import { buildWhatsAppHref } from "@/lib/utils";
 import { buildProspectMetadata } from "@/lib/prospect-metadata";
+
+function getServiceEditorialImage(serviceId: string, category: string): {
+  src: string;
+  alt: string;
+} {
+  const key = `${serviceId} ${category}`.toLowerCase();
+  if (key.includes("property") || key.includes("cgt") || key.includes("mortgage")) {
+    return {
+      src: "/images/london-property-cgt.jpg",
+      alt: "South East London residential property portfolio architecture at dusk",
+    };
+  }
+  if (key.includes("payroll") || key.includes("self-assessment") || key.includes("personal")) {
+    return {
+      src: "/images/london-boardroom.jpg",
+      alt: "London private client accountancy consultation boardroom",
+    };
+  }
+  return {
+    src: "/images/uk-tax-strategy.jpg",
+    alt: "UK corporate tax planning and financial compliance desk",
+  };
+}
 
 export function generateStaticParams() {
   return ALL_PROSPECTS.flatMap((prospect) =>
@@ -106,7 +130,26 @@ export default async function ProspectServiceDetailPage({
               </ul>
             </div>
 
-            <aside className="lg:col-span-4 rounded-3xl border border-white/[0.09] bg-[#0D1015] p-6 space-y-4">
+            <aside className="lg:col-span-4 rounded-3xl border border-white/[0.09] bg-[#0D1015] p-5 sm:p-6 space-y-4">
+              {(() => {
+                const serviceImage = getServiceEditorialImage(
+                  service.id,
+                  service.category
+                );
+                return (
+                  <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] aspect-[16/10]">
+                    <Image
+                      src={serviceImage.src}
+                      alt={serviceImage.alt}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/80 via-transparent to-transparent" />
+                  </div>
+                );
+              })()}
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
                 Fixed-Fee Quote
               </p>
