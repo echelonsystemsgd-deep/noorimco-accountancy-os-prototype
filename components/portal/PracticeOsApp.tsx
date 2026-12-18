@@ -340,12 +340,12 @@ export function PracticeOsApp({
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
             {role === "practice" ? "Practice Backend" : "Client Workspace"}
           </p>
-          <p className="mt-1 text-sm font-semibold text-zinc-100 truncate">
+          <p className="mt-1 text-sm font-semibold text-zinc-100 leading-snug">
             {role === "practice"
               ? initialData.leadAdviserName
               : initialData.clientCompany}
           </p>
-          <p className="text-xs text-zinc-400 truncate">
+          <p className="mt-0.5 text-xs text-zinc-400 leading-snug">
             {role === "practice"
               ? `${initialData.leadAdviserRole} · ${prospect.locationShort}`
               : `${initialData.clientDirector} · ${initialData.clientReference}`}
@@ -497,28 +497,30 @@ export function PracticeOsApp({
                   role="tab"
                   aria-selected={role === "practice"}
                   onClick={() => setRole("practice")}
-                  className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     role === "practice"
                       ? "bg-[var(--accent)] text-[#07080A]"
                       : "text-zinc-300 hover:text-zinc-100"
                   }`}
                 >
-                  <Building2 className="h-3.5 w-3.5" />
-                  <span>Practice Admin</span>
+                  <Building2 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Practice</span>
+                  <span className="hidden sm:inline">Practice Admin</span>
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={role === "client"}
                   onClick={() => setRole("client")}
-                  className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     role === "client"
                       ? "bg-[var(--accent)] text-[#07080A]"
                       : "text-zinc-300 hover:text-zinc-100"
                   }`}
                 >
-                  <UserCheck className="h-3.5 w-3.5" />
-                  <span>Client View</span>
+                  <UserCheck className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Client</span>
+                  <span className="hidden sm:inline">Client View</span>
                 </button>
               </div>
             </div>
