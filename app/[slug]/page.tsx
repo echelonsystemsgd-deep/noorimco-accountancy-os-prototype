@@ -64,8 +64,8 @@ export async function generateMetadata({
   }
 
   const conciseDescription =
-    prospect.tagline.length > 152
-      ? `${prospect.tagline.slice(0, 149).trimEnd()}...`
+    prospect.tagline.length > 160
+      ? `${prospect.tagline.slice(0, 157).replace(/\s+\S*$/, "").trimEnd()}...`
       : prospect.tagline;
 
   return buildProspectMetadata({
