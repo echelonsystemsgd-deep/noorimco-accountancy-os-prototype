@@ -22,11 +22,11 @@ const SCHEMA_TYPE_BY_VERTICAL: Record<WealthVertical, string> = {
 };
 
 const TITLE_SUFFIX_BY_VERTICAL: Record<WealthVertical, string> = {
-  accountancy: "Accountants & Tax Advisers",
-  mortgage_finance: "Mortgage & Finance Advisers",
-  wealth_ifa: "Independent Wealth Advisers",
-  property_estate: "Property & Estate Specialists",
-  probate_legal_insurance: "Probate & Private Client Specialists",
+  accountancy: "UK Accountants & Tax",
+  mortgage_finance: "UK Mortgage Advisers",
+  wealth_ifa: "UK Wealth Advisers",
+  property_estate: "UK Property Specialists",
+  probate_legal_insurance: "UK Probate Specialists",
 };
 
 function buildProspectJsonLd(prospect: ProspectPrototypeConfig) {
@@ -63,10 +63,15 @@ export async function generateMetadata({
     };
   }
 
+  const conciseDescription =
+    prospect.tagline.length > 152
+      ? `${prospect.tagline.slice(0, 149).trimEnd()}...`
+      : prospect.tagline;
+
   return buildProspectMetadata({
     prospect,
-    title: `${prospect.firmName} | ${prospect.locationShort} ${TITLE_SUFFIX_BY_VERTICAL[prospect.vertical]}`,
-    description: prospect.tagline,
+    title: `${prospect.firmName} | ${TITLE_SUFFIX_BY_VERTICAL[prospect.vertical]}`,
+    description: conciseDescription,
   });
 }
 

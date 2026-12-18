@@ -57,6 +57,22 @@ export function ProspectShell({ prospect, children }: ProspectShellProps) {
     "--accent-soft": prospect.theme.accentSoftHex,
   } as CSSProperties;
 
+  const isPortalRoute =
+    pathname === `${base}/portal` || pathname.startsWith(`${base}/portal/`);
+
+  if (isPortalRoute) {
+    return (
+      <SmoothScrollProvider>
+        <div
+          style={themeVars}
+          className="min-h-screen bg-[#07080A] text-zinc-100 selection:bg-[var(--accent)]/30 selection:text-zinc-50 overflow-x-clip"
+        >
+          {children}
+        </div>
+      </SmoothScrollProvider>
+    );
+  }
+
   return (
     <SmoothScrollProvider>
       <div

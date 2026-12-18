@@ -47,6 +47,7 @@ export function buildProspectMetadata({
           url: ogImageUrl,
           width: 1200,
           height: 630,
+          type: "image/png",
           alt: `${prospect.firmName} preview card`,
         },
       ],
@@ -55,7 +56,14 @@ export function buildProspectMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [twitterImageUrl],
+      images: [
+        {
+          url: twitterImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${prospect.firmName} preview card`,
+        },
+      ],
     },
     robots: {
       index: false,
