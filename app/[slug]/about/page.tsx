@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { ALL_PROSPECT_SLUGS, getProspectBySlug } from "@/config/prospects";
 import type { PillarIconName } from "@/types/prototype";
+import { buildProspectMetadata } from "@/lib/prospect-metadata";
 
 export function generateStaticParams() {
   return ALL_PROSPECT_SLUGS.map((slug) => ({ slug }));
@@ -55,13 +56,19 @@ function PillarIcon({ name }: { name: PillarIconName }) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const prospect = getProspectBySlug(slug);
-  if (!prospect) return { title: "About | Mercian Wealth" };
+  if (!prospect) {
+    return {
+      title: "About | Mercian Wealth",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  return {
+  return buildProspectMetadata({
+    prospect,
     title: `About & Practice Team | ${prospect.firmName}`,
     description: `${prospect.about.differentiatorBadge}. Meet the team behind ${prospect.firmName}.`,
-    robots: { index: false, follow: false },
-  };
+    pathSuffix: "/about",
+  });
 }
 
 export default async function ProspectAboutPage({ params }: PageProps) {

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { ALL_PROSPECT_SLUGS, getProspectBySlug } from "@/config/prospects";
 import { EstimatorPageClient } from "@/components/prototype/EstimatorPageClient";
+import { buildProspectMetadata } from "@/lib/prospect-metadata";
 
 export function generateStaticParams() {
   return ALL_PROSPECT_SLUGS.map((slug) => ({ slug }));
@@ -16,13 +17,19 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const prospect = getProspectBySlug(slug);
-  if (!prospect) return { title: "UK Financial Estimator | Mercian Wealth" };
+  if (!prospect) {
+    return {
+      title: "UK Financial Estimator | Mercian Wealth",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  return {
+  return buildProspectMetadata({
+    prospect,
     title: `Interactive UK Tax Estimator | ${prospect.firmName}`,
     description: `Model your UK tax and financial position with ${prospect.firmName}.`,
-    robots: { index: false, follow: false },
-  };
+    pathSuffix: "/estimator",
+  });
 }
 
 export default async function ProspectEstimatorPage({ params }: PageProps) {

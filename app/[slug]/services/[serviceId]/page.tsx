@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import { ALL_PROSPECTS, getProspectBySlug } from "@/config/prospects";
 import { buildWhatsAppHref } from "@/lib/utils";
+import { buildProspectMetadata } from "@/lib/prospect-metadata";
 
 export function generateStaticParams() {
   return ALL_PROSPECTS.flatMap((prospect) =>
@@ -26,14 +27,18 @@ export async function generateMetadata({
   const service = prospect?.services.find((s) => s.id === serviceId);
 
   if (!prospect || !service) {
-    return { title: "Service Details | Mercian Wealth" };
+    return {
+      title: "Service Details | Mercian Wealth",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  return buildProspectMetadata({
+    prospect,
     title: `${service.title} | ${prospect.firmName}`,
     description: service.summary,
-    robots: { index: false, follow: false },
-  };
+    pathSuffix: `/services/${service.id}`,
+  });
 }
 
 export default async function ProspectServiceDetailPage({

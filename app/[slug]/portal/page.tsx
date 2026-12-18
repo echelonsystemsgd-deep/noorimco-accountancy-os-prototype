@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, BellRing, FileCheck2, ShieldCheck } from "lucide-react";
 import { ALL_PROSPECT_SLUGS, getProspectBySlug } from "@/config/prospects";
 import { ClientOsPreview } from "@/components/portal/ClientOsPreview";
+import { buildProspectMetadata } from "@/lib/prospect-metadata";
 
 export function generateStaticParams() {
   return ALL_PROSPECT_SLUGS.map((slug) => ({ slug }));
@@ -16,13 +17,19 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const prospect = getProspectBySlug(slug);
-  if (!prospect) return { title: "Client Portal | Mercian Wealth" };
+  if (!prospect) {
+    return {
+      title: "Client Portal | Mercian Wealth",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  return {
+  return buildProspectMetadata({
+    prospect,
     title: `Branded Client Portal | ${prospect.firmName}`,
     description: `Preview the interactive ${prospect.firmName} client workspace for deadlines, document upload, and compliance.`,
-    robots: { index: false, follow: false },
-  };
+    pathSuffix: "/portal",
+  });
 }
 
 export default async function ProspectPortalPage({ params }: PageProps) {

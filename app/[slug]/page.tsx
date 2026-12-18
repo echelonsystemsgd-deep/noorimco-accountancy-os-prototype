@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ALL_PROSPECT_SLUGS, getProspectBySlug } from "@/config/prospects";
 import type { ProspectPrototypeConfig, WealthVertical } from "@/types/prototype";
 import { ProspectLandingSummary } from "@/components/prototype/ProspectLandingSummary";
+import { buildProspectMetadata } from "@/lib/prospect-metadata";
 
 export function generateStaticParams() {
   return ALL_PROSPECT_SLUGS.map((slug) => ({ slug }));
@@ -62,31 +63,11 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${prospect.firmName} | ${prospect.locationShort} ${TITLE_SUFFIX_BY_VERTICAL[prospect.vertical]}`;
-  const description = prospect.tagline;
-
-  return {
-    title,
-    description,
-    applicationName: prospect.firmName,
-    openGraph: {
-      title,
-      description,
-      siteName: prospect.firmName,
-      locale: "en_GB",
-      type: "website",
-      url: `/${prospect.slug}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-    robots: {
-      index: false,
-      follow: false,
-    },
-  };
+  return buildProspectMetadata({
+    prospect,
+    title: `${prospect.firmName} | ${prospect.locationShort} ${TITLE_SUFFIX_BY_VERTICAL[prospect.vertical]}`,
+    description: prospect.tagline,
+  });
 }
 
 export default async function ProspectPrototypePage({
